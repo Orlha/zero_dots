@@ -23,6 +23,9 @@ CompileFlags:
     -Wno-c++20-extensions,
     -Wno-pre-c++20-compat-pedantic,
     -Wno-c++98-compat-pedantic,
+    -Wno-ctad-maybe-unsupported,
+    -Wno-shadow-field-in-constructor,
+    -Wno-lifetime-safety-intra-tu-suggestions
   ]
 Diagnostics:
   UnusedIncludes: Strict
@@ -34,6 +37,7 @@ Diagnostics:
     Remove: [
       modernize-use-trailing-return-type,
       modernize-use-designated-initializers,
+      modernize-use-scoped-lock,
       cppcoreguidelines-pro-type-reinterpret-cast,
       cppcoreguidelines-pro-type-vararg,
       cppcoreguidelines-avoid-const-or-ref-data-members,
@@ -41,12 +45,17 @@ Diagnostics:
       cppcoreguidelines-avoid-c-arrays,
       cppcoreguidelines-pro-bounds-constant-array-index,
       cppcoreguidelines-avoid-magic-numbers,
+      cppcoreguidelines-non-private-member-variables-in-classes,
       readability-uppercase-literal-suffix,
       readability-braces-around-statements,
       readability-identifier-length,
       readability-math-missing-parentheses,
       readability-magic-numbers,
+      readability-implicit-bool-conversion,
+      readability-trailing-comma,
+      readability-inconsistent-declaration-parameter-name,
       misc-non-private-member-variables-in-classes,
+      misc-static-assert,
       bugprone-easily-swappable-parameters,
       performance-move-const-arg
     ]

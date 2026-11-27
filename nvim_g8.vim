@@ -170,6 +170,9 @@ require('bamboo').setup({
         ['@lsp.typemod.variable.static']        = { link = '@lsp.typemod.variable.readonly' },
         ['@lsp.typemod.variable.defaultLibrary'] = { link = '@lsp.typemod.variable.readonly' },
         ['@lsp.type.concept'] = { link = 'Keyword' },
+        ['@lsp.typemod.function.defaultLibrary'] = { link = '@function.builtin' },
+        ['@lsp.typemod.function.readonly']      = { link = '@function.builtin' },
+        ['@lsp.typemod.function.globalScope']   = { link = '@function.builtin' },
     },
 })
 require('bamboo').load()
