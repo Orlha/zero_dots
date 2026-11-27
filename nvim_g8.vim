@@ -172,7 +172,7 @@ require('bamboo').setup({
         ['@lsp.type.concept'] = { link = 'Keyword' },
         ['@lsp.typemod.function.defaultLibrary'] = { link = '@function.builtin' },
         ['@lsp.typemod.function.readonly']      = { link = '@function.builtin' },
-        ['@lsp.typemod.function.globalScope']   = { link = '@function.builtin' },
+        --['@lsp.typemod.function.globalScope']   = { link = '@function.builtin' },
     },
 })
 require('bamboo').load()
