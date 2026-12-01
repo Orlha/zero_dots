@@ -495,7 +495,7 @@ require('blink.cmp').setup({
             auto_show = function(ctx)
                 return ctx.trigger.kind == 'trigger_character'
             end,
-            auto_show_delay_ms = 100,
+            auto_show_delay_ms = 300,
         },
         ghost_text = { enabled = true },
         list = { selection = { preselect = false } },
@@ -567,7 +567,7 @@ vim.lsp.config('clangd', {
         "--header-insertion=never",
         --"--malloc-trim",
         "--pch-storage=memory",
-        --"-j=4",
+        "-j=4",
     },
     filetypes = { "c", "cpp" },
     flags = {
