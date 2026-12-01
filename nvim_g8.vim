@@ -474,6 +474,10 @@ require('blink.cmp').setup({
     fuzzy = { implementation = "lua" },
     signature = {
         enabled = true,
+        trigger = {
+            show_on_accept = true,
+            show_on_accept_on_trigger_character = true,
+        },
         window = { border = 'rounded' }
     },
     completion = {
@@ -491,7 +495,7 @@ require('blink.cmp').setup({
             auto_show = function(ctx)
                 return ctx.trigger.kind == 'trigger_character'
             end,
-            auto_show_delay_ms = 300,
+            auto_show_delay_ms = 100,
         },
         ghost_text = { enabled = true },
         list = { selection = { preselect = false } },
@@ -555,13 +559,15 @@ lua << EOF
 vim.lsp.config('clangd', {
     cmd = {
         "clangd",
-        "--background-index=true",
-        "--limit-results=50",
+        --"--background-index=true",
+        "--background-index",
+        --"--limit-results=200",
         "--completion-style=bundled",
+        --"--completion-style=detailed",
         "--header-insertion=never",
         --"--malloc-trim",
         "--pch-storage=memory",
-        "-j=4",
+        --"-j=4",
     },
     filetypes = { "c", "cpp" },
     flags = {
@@ -1000,10 +1006,26 @@ require('fzf-lua').setup({
         _devicons_setup = vim.fn.stdpath("config") .. "/plugin/devicons_tpp.lua",
     },
     winopts = {
-        height     = 0.65,
-        width      = 0.75,
+        --height     = 0.65,
+        height     = 0.70,
+        --width      = 0.75,
+        width      = 0.80,
         row        = 0.5,
         col        = 0.5,
+        preview = {
+            layout = "horizontal",
+            horizontal = "right:60%",
+            hidden = false,
+        },
+    },
+    lsp = {
+        symbols = {
+            path_shorten = 1,
+            symbol_style = 2,
+            fzf_opts = {
+                ["--tabstop"] = "1",
+            },
+        },
     },
     file_ignore_patterns = { ".cache", "build/", },
 })
@@ -1103,3 +1125,33 @@ devicons.setup({
 --require("fzf-lua.devicons").load()
 EOF
 
+
+lua << EOF
+--[[
+require("fzf-lua").setup({
+  lsp = {
+    symbols = {
+      path_shorten = 1,
+      symbol_style = 2,
+      fzf_opts = {
+        ["--tabstop"] = "1",
+      },
+    },
+    workspace_symbols = {
+      fzf_opts = {
+        ["--tabstop"] = "4",
+      },
+    },
+    live_workspace_symbols = {
+      fzf_opts = {
+        ["--tabstop"] = "4",
+      },
+    },
+  },
+})
+]]
+
+vim.keymap.set('n', 'K', function()
+    vim.lsp.buf.hover({ border = 'rounded' })
+end, { desc = "LSP Hover Documentation" })
+EOF
