@@ -193,7 +193,7 @@ remove_italics('@keyword.storage')
 remove_italics('@keyword.modifier')
 
 local screen_width = vim.o.columns
-local dynamic_width = math.floor(screen_width * 0.65)
+local dynamic_width = math.floor(screen_width * 0.70)
 require("no-neck-pain").setup({
     width = dynamic_width,
 
