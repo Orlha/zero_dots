@@ -55,6 +55,7 @@ Diagnostics:
       readability-implicit-bool-conversion,
       readability-trailing-comma,
       readability-inconsistent-declaration-parameter-name,
+      readability-avoid-return-with-void-value,
       misc-non-private-member-variables-in-classes,
       misc-static-assert,
       bugprone-easily-swappable-parameters,
