@@ -1071,6 +1071,7 @@ autocmd WinNew *
 
 
 lua << EOF
+--[[
 -- 1. Standard mode swaps (Insert, Normal, Visual, Operator-pending)
 local standard_modes = {"i", "n", "v", "o"}
 vim.keymap.set(standard_modes, "-", "_")
@@ -1091,6 +1092,33 @@ vim.keymap.set(motion_modes, "t-", "t_")
 vim.keymap.set(motion_modes, "t_", "t-")
 vim.keymap.set(motion_modes, "T-", "T_")
 vim.keymap.set(motion_modes, "T_", "T-")
+]]
+
+-- 1. Standard mode swaps (Insert, Normal, Visual-only, Operator-pending)
+local standard_modes = {"i", "n", "x", "o"}
+vim.keymap.set(standard_modes, "-", "_")
+vim.keymap.set(standard_modes, "_", "-")
+
+-- 2. Select mode swaps (for overwriting snippet placeholders in blink.cmp without touching registers)
+vim.keymap.set("s", "-", '<C-g>"_c_')
+vim.keymap.set("s", "_", '<C-g>"_c-')
+
+-- 3. Single-character 'r' replacements (Normal and Visual-only modes)
+local replace_modes = {"n", "x"}
+vim.keymap.set(replace_modes, "r-", "r_")
+vim.keymap.set(replace_modes, "r_", "r-")
+
+-- 4. Character-finding motions (Normal, Visual-only, and Operator-pending modes)
+local motion_modes = {"n", "x", "o"}
+vim.keymap.set(motion_modes, "f-", "f_")
+vim.keymap.set(motion_modes, "f_", "f-")
+vim.keymap.set(motion_modes, "F-", "F_")
+vim.keymap.set(motion_modes, "F_", "F-")
+vim.keymap.set(motion_modes, "t-", "t_")
+vim.keymap.set(motion_modes, "t_", "t-")
+vim.keymap.set(motion_modes, "T-", "T_")
+vim.keymap.set(motion_modes, "T_", "T-")
+----------------
 --vim.opt.shortmess:append("A")
 vim.opt.matchpairs:append("<:>")
 
