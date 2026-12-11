@@ -102,3 +102,46 @@ source <(fzf --zsh)
 
 typeset -A ZSH_HIGHLIGHT_STYLES
 ZSH_HIGHLIGHT_STYLES[comment]='fg=244'
+
+
+return
+cman() {
+    local dir="$HOME/.local/share/man/man3"
+    [[ -d "$dir" ]] || dir="${XDG_CACHE_HOME:-$HOME/.cache}/cppman/cppreference.com"
+
+    local page
+    page=$(find "$dir" -type f -name '*.3.gz' -printf '%f\n' 2>/dev/null |
+        sed 's/\.3\.gz$//' |
+        sort -u |
+        fzf --prompt="C++ Ref > " \
+            --preview='MANWIDTH=$FZF_PREVIEW_COLUMNS sh -c '\''
+                (man -M "$HOME/.local/share/man" "$2" 2>/dev/null || {
+                    f=$(find "$1" -name "$2.3.gz" -print -quit)
+                    [ -n "$f" ] && zcat "$f" | man -l - 2>/dev/null
+                }) | col -bx | bat -l man -p --color=always
+            '\'' _ '"'$dir'"' {}' \
+            --preview-window="right:65%:wrap")
+
+    [[ -n "$page" ]] && cppman "$page"
+}
+
+gman() {
+    local page
+    page=$(man -k "^std::" | fzf --prompt="GCC std:: > " \
+        --preview='MANWIDTH=$FZF_PREVIEW_COLUMNS man {1} 2>/dev/null | col -bx | bat -l man -p --color=always' \
+        --preview-window="right:65%:wrap")
+
+    [[ -n "$page" ]] && man "$(echo "$page" | awk '{print $1}')"
+}
+
+bman() {
+    local dir="$HOME/.local/share/doc/boost"
+    local file
+    file=$(find "$dir" -type f -name '*.html' -printf '%P\n' 2>/dev/null |
+        sort |
+        fzf --prompt="Boost 1.92 > " \
+            --preview='sh -c '\''w3m -dump -cols "$1" "$2/$3" 2>/dev/null | bat -l man -p --color=always'\'' _ "$FZF_PREVIEW_COLUMNS" '"'$dir'"' {}' \
+            --preview-window="right:65%:wrap")
+
+    [[ -n "$file" ]] && w3m "$dir/$file"
+}

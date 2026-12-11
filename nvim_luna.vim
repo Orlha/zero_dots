@@ -793,6 +793,7 @@ local customize_incsearch_for_noice = function()
         return '<cr>'
     end, { noremap = false, expr = true })
 
+    --[[
     local function get_matches(pattern)
         if pattern == '' then return {} end
         local result = {}
@@ -806,6 +807,28 @@ local customize_incsearch_for_noice = function()
             table.insert(result, { row, col - 1 })
             if not pcall(vim.api.nvim_win_set_cursor, 0, { row, col }) then break end
             vim.api.nvim_win_set_cursor(0, { row, col })
+        end
+
+        vim.api.nvim_win_set_cursor(0, save_pos)
+        return result
+    end
+    ]]
+    local function get_matches(pattern)
+        if pattern == '' then return {} end
+        local result = {}
+        local save_pos = vim.api.nvim_win_get_cursor(0)
+        vim.api.nvim_win_set_cursor(0, { 1, 0 })
+
+        while true do
+            local pos = vim.fn.searchpos(pattern, 'cW')
+            local row, col = pos[1], pos[2]
+            if row == 0 then break end
+
+            local end_pos = vim.fn.searchpos(pattern, 'ceW')
+            local end_row, end_col = end_pos[1], end_pos[2]
+
+            table.insert(result, { row, col - 1, end_row, end_col })
+            if not pcall(vim.api.nvim_win_set_cursor, 0, { end_row, end_col }) then break end
         end
 
         vim.api.nvim_win_set_cursor(0, save_pos)
@@ -843,11 +866,29 @@ local customize_incsearch_for_noice = function()
         return best_match_idx
     end
 
+    --[[
     local function highlight()
         vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
         for i, match in ipairs(matches) do
             local hl = (i == cur_idx) and 'IncSearch' or 'Search'
             vim.api.nvim_buf_set_extmark(0, ns, match[1] - 1, match[2], { hl_group = hl, end_col = match[2] + #pat })
+        end
+    end
+    ]]
+
+    local function highlight()
+        vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+        for i, match in ipairs(matches) do
+            local hl = (i == cur_idx) and 'IncSearch' or 'Search'
+            local start_row, start_col = match[1] - 1, match[2]
+            local end_row, end_col = match[3] - 1, match[4]
+            if end_row > start_row or end_col > start_col then
+                pcall(vim.api.nvim_buf_set_extmark, 0, ns, start_row, start_col, {
+                    hl_group = hl,
+                    end_row = end_row,
+                    end_col = end_col,
+                })
+            end
         end
     end
 
