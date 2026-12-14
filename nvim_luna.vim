@@ -793,7 +793,6 @@ local customize_incsearch_for_noice = function()
         return '<cr>'
     end, { noremap = false, expr = true })
 
-    --[[
     local function get_matches(pattern)
         if pattern == '' then return {} end
         local result = {}
@@ -812,7 +811,7 @@ local customize_incsearch_for_noice = function()
         vim.api.nvim_win_set_cursor(0, save_pos)
         return result
     end
-    ]]
+    --[[
     local function get_matches(pattern)
         if pattern == '' then return {} end
         local result = {}
@@ -834,6 +833,7 @@ local customize_incsearch_for_noice = function()
         vim.api.nvim_win_set_cursor(0, save_pos)
         return result
     end
+    ]]
 
     local function match_index()
         local best_match_idx = nil
@@ -878,16 +878,16 @@ local customize_incsearch_for_noice = function()
 
     local function highlight()
         vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+        if type(matches) ~= 'table' or type(pat) ~= 'string' then return end
         for i, match in ipairs(matches) do
-            local hl = (i == cur_idx) and 'IncSearch' or 'Search'
-            local start_row, start_col = match[1] - 1, match[2]
-            local end_row, end_col = match[3] - 1, match[4]
-            if end_row > start_row or end_col > start_col then
-                pcall(vim.api.nvim_buf_set_extmark, 0, ns, start_row, start_col, {
-                    hl_group = hl,
-                    end_row = end_row,
-                    end_col = end_col,
-                })
+            if type(match) == 'table' and match[1] and match[2] then
+                local hl = (i == cur_idx) and 'IncSearch' or 'Search'
+                local row = match[1] - 1
+                local line = vim.api.nvim_buf_get_lines(0, row, row + 1, false)[1] or ''
+                local end_col = math.min(match[2] + #pat, #line)
+                if end_col > match[2] then
+                    pcall(vim.api.nvim_buf_set_extmark, 0, ns, row, match[2], { hl_group = hl, end_col = end_col })
+                end
             end
         end
     end
